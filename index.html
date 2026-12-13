@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#10151b">
+    <link rel="icon" href="data:,">
+    <title>Neon Divide — City Stories</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main id="game">
+      <canvas id="city" aria-label="Playable city driving game"></canvas>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Neon Divide home"><span class="brand-mark">N</span> NEON <b>DIVIDE</b></a>
+        <div class="topbar-right">
+          <span class="city-label"><i></i> VESPER CITY</span>
+          <button id="menu-button" class="icon-button" aria-label="Return to character select" hidden>↗</button>
+        </div>
+      </header>
+      <section id="welcome" class="welcome panel">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A CITY OF SECOND CHANCES</div>
+        <h1>Every street<br>has a <em>story.</em></h1>
+        <p class="intro">Three lives cross in a city that never waits. Choose your driver and find your own way through Vesper.</p>
+        <div id="character-list" class="character-list" aria-label="Choose a character"></div>
+        <button id="start-button" class="primary-button">ENTER THE CITY <span>→</span></button>
+        <p class="controls-hint">WASD / ARROWS TO DRIVE <span>·</span> FIND THE GOLD MARKER</p>
+      </section>
+      <section id="hud" class="hud" hidden>
+        <div class="mission-card panel">
+          <div class="eyebrow"><span class="live-dot"></span> CURRENT STORY</div>
+          <div id="hud-character" class="hud-character"></div>
+          <div id="mission-title" class="mission-title"></div>
+          <p id="mission-copy"></p>
+          <div class="progress-track"><span id="progress-bar"></span></div>
+          <div id="progress-copy" class="progress-copy"></div>
+        </div>
+        <div class="destination panel"><span class="destination-icon">◎</span><span id="destination-copy">FOLLOW THE GOLD MARKER</span></div>
+        <div class="speed panel"><strong id="speed-value">0</strong><span>KM/H</span></div>
+      </section>
+      <section id="complete" class="complete panel" hidden>
+        <div class="eyebrow">VESPER REMEMBERS</div>
+        <h2 id="complete-title">Story complete.</h2>
+        <p id="complete-copy"></p>
+        <button id="replay-button" class="primary-button">CHOOSE ANOTHER STORY <span>→</span></button>
+      </section>
+      <div id="touch-controls" class="touch-controls" hidden aria-label="Touch driving controls">
+        <div class="dpad">
+          <button data-key="ArrowUp" aria-label="Accelerate">▲</button>
+          <div><button data-key="ArrowLeft" aria-label="Turn left">◀</button><button data-key="ArrowDown" aria-label="Reverse">▼</button><button data-key="ArrowRight" aria-label="Turn right">▶</button></div>
+        </div>
+        <button id="boost-button" class="boost-button" aria-label="Boost">BOOST</button>
+      </div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <footer class="footer"><span>VESPER CITY • 2049</span><span>AN ORIGINAL CITY-STORY GAME</span></footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
